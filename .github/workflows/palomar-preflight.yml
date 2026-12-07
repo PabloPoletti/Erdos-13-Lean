@@ -1,0 +1,18 @@
+name: Palomar mechanical preflight
+on:
+  push:
+    branches: [palomar-preflight]
+    paths: ['.github/workflows/palomar-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: PabloPoletti/Erdos-13-Lean
+      commit: 545a9cd2c11a72be6cc1fa634ea565380eb7e20c
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: e13paper1001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

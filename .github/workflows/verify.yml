@@ -1,0 +1,50 @@
+name: Verify formalization
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comparator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Source and metadata checks
+        run: |
+          python3 scripts/check-lean-sources.py
+          ruby scripts/validate-formalization.rb
+          echo 'e8cdd7808796c8294c57fe5eb7d13c0745056cecdee8a52a03f76e0be0fe1f2e  lake-manifest.json' | sha256sum -c -
+      - name: Install Lean and sandbox
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap zstd
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          sudo mkdir -p /run/user
+          curl --proto '=https' --tlsv1.2 -fsSL https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned dependencies
+        run: |
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+          lake exe cache get Mathlib.Algebra.BigOperators.Fin Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Order.Interval.Finset.Nat Mathlib.Data.Finset.Card Mathlib.Algebra.Ring.Divisibility.Basic Mathlib.Tactic.Abel Mathlib.Tactic.Linarith Mathlib.Algebra.Pointwise.Stabilizer Mathlib.GroupTheory.Coset.Card Mathlib.GroupTheory.GroupAction.Blocks Mathlib.GroupTheory.GroupAction.Quotient Mathlib.Data.Finset.Prod Mathlib.Data.ZMod.Basic Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.GroupTheory.SpecificGroups.Cyclic Mathlib.Data.Nat.ModEq Mathlib.Tactic.Positivity Mathlib.Data.Finset.Max Mathlib.Tactic.FieldSimp
+          git diff --exit-code -- lake-manifest.json
+      - name: Comparator and independent kernels
+        run: |
+          set -o pipefail
+          python3 comparator_local.py
+          lake comparator --config comparator-local.json 2>&1 | tee comparator.log
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always()
+        with:
+          name: comparator-evidence
+          path: |
+            comparator.log
+            lake-manifest.json
+          if-no-files-found: warn

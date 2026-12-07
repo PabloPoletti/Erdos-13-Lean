@@ -1,0 +1,8 @@
+.lake/
+comparator-local.json
+*.olean
+*.ilean
+*.olean.private
+*.olean.server
+*.trace
+*.log

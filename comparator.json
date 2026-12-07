@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "E13Paper1.density_gap",
+    "E13Paper1.sharp_and_stability",
+    "E13Paper1.equality_classification",
+    "E13Paper1.attainment",
+    "E13Paper1.ceiling_identity"
+  ],
+  "definition_names": [
+    "E13Paper1.Pr",
+    "E13Paper1.Dense",
+    "E13Paper1.sharpInterval"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

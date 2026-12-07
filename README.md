@@ -1,4 +1,14 @@
-# Sharp bounds and extremal configurations for divisible-sum-free sets in the upper half
+# Lean formalizations of published mathematical papers
+
+This repository is a curated companion to published papers. Each formalization is associated with an identifiable public manuscript and contains the proof sources, attribution, dependencies and verification material necessary to reproduce its stated results. Additional formalizations are added only after the corresponding paper has been publicly released and the formalization has been checked.
+
+## Published-paper formalizations
+
+| Paper | Public source | Formalized scope | Verified source commit |
+|---|---|---|---|
+| [Sharp Bounds and Extremal Configurations for Divisible-Sum-Free Sets in the Upper Half](https://doi.org/10.5281/zenodo.24760882) | Paper 1, DOI 10.5281/zenodo.24760882 | Theorems 1 and 2 | [545a9cd](https://github.com/PabloPoletti/Erdos-13-Lean/commit/545a9cd2c11a72be6cc1fa634ea565380eb7e20c) |
+
+## Paper 1 — Sharp bounds and extremal configurations for divisible-sum-free sets in the upper half
 
 Public formalization of Paper 1, Theorems 1 and 2. Code licensed under Apache-2.0. Not yet registered with Palomar.
 

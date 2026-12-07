@@ -3,11 +3,13 @@ version: "v0.4"
 project:
   name: "Sharp bounds and extremal configurations for divisible-sum-free sets in the upper half"
   description: >-
-    Formalization of the upper-half density gap, exact cardinality bound,
-    equality classification and quantitative stability for finite sets of
-    positive integers avoiding divisibility by sums of exactly r strictly
-    larger members, with repetitions allowed. Covers all r >= 3 above the
-    explicit threshold 128 r^2(r+1).
+    Let r >= 3 and let A be a nonempty finite set of positive integers
+    with actual maximum M >= 128 r^2(r+1), contained in (M/2, M].
+    Assume that no member of A divides a sum of exactly r strictly
+    larger members of A, with repetitions allowed. The formalization
+    proves the upper-half density gap, the sharp cardinality bound
+    |A| <= ceil(M/(r+1)), the classification and attainment of equality
+    cases, and quantitative stability under the density hypothesis.
   authors: ["Pablo Poletti"]
   responsible_maintainers: ["Pablo Poletti"]
   license: "Apache-2.0"
@@ -25,13 +27,17 @@ sources:
     relationship: "formalizes"
     note: "Theorems 1 and 2 only; proof-method changes documented."
     license: "CC-BY-4.0"
-  - title: "Kneser theorem modules used in the Lean formalization of Erdős Problem 13"
-    authors: ["Mantas Bakšys", "Yaël Dillies"]
-    type: "formalization"
-    location: "https://github.com/plby/lean-proofs/tree/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos13"
-    relationship: "background"
-    license: "Apache-2.0"
-    note: "Imported stabilizer and Kneser modules; original headers and exact upstream provenance retained. Not credited as new proofs by Poletti."
+related_formalizations:
+  - id: "https://github.com/plby/lean-proofs/tree/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos13"
+    relationship: "builds-on"
+    note: >-
+      Direct reuse of Erdos13Kneser.lean and Erdos13MulStab.lean, copied
+      unchanged from this pinned upstream commit. The original 2023
+      authorship of Mantas Bakšys and Yaël Dillies and Apache-2.0 license
+      are retained. The new development invokes their stabilizer and
+      Kneser declarations. See ErdosProblems/PROVENANCE.md and
+      ErdosProblems/LICENSE. These imported proofs are not claimed as
+      new results by Poletti.
 status:
   scope: >-
     Theorem 1 and all three parts of Theorem 2, both extremal constructions
@@ -70,7 +76,11 @@ review:
     No independent human peer review claimed. Local Comparator and the
     bundled Lean, NanoDa and con-ron kernels accepted the five advertised
     theorems and three definitions in GitHub Actions and GitLab CI.
-    Palomar itself has not yet reviewed or registered this submission.
+    Palomar mechanically verified the initial submitted proof snapshot
+    and its Challenge renderability. Its automated review requested
+    clearer public wording and structured attribution; these metadata
+    corrections do not change the Lean statements or proofs.
+    The corrected commit has not yet been registered.
 alignment:
   namespace: "E13Paper1"
   statements:
